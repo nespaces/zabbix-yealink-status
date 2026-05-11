@@ -1,0 +1,41 @@
+Template macros:
+{$YEALINK_USER}       admin
+{$YEALINK_PASSWORD}   admin
+{$YEALINK_ACCOUNT}    1
+
+Registration item:
+Name: Yealink: Account {$YEALINK_ACCOUNT} registration status
+Type: External check
+Key: yealink_account_status.sh["{HOST.IP}","{$YEALINK_USER}","{$YEALINK_PASSWORD}","{$YEALINK_ACCOUNT}"]
+Type of information: Numeric unsigned
+Update interval: 60
+
+Inventory items:
+
+Name: Yealink: Model
+Type: External check
+Key: yealink_inventory.sh["{HOST.IP}","{$YEALINK_USER}","{$YEALINK_PASSWORD}","model","{$YEALINK_ACCOUNT}"]
+Type of information: Character
+Update interval: 3600
+Populates inventory field: Type
+
+Name: Yealink: Firmware
+Type: External check
+Key: yealink_inventory.sh["{HOST.IP}","{$YEALINK_USER}","{$YEALINK_PASSWORD}","firmware","{$YEALINK_ACCOUNT}"]
+Type of information: Character
+Update interval: 3600
+Populates inventory field: Software
+
+Name: Yealink: SIP user
+Type: External check
+Key: yealink_inventory.sh["{HOST.IP}","{$YEALINK_USER}","{$YEALINK_PASSWORD}","sip_user","{$YEALINK_ACCOUNT}"]
+Type of information: Character
+Update interval: 3600
+Populates inventory field: Alias
+
+Name: Yealink: SIP server
+Type: External check
+Key: yealink_inventory.sh["{HOST.IP}","{$YEALINK_USER}","{$YEALINK_PASSWORD}","sip_server","{$YEALINK_ACCOUNT}"]
+Type of information: Character
+Update interval: 3600
+Populates inventory field: Notes

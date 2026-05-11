@@ -1,0 +1,11 @@
+Trigger name:
+Yealink Account {$YEALINK_ACCOUNT} is not registered
+
+Expression for Zabbix 2.4.x:
+{Template Yealink Status:yealink_account_status.sh["{HOST.IP}","{$YEALINK_USER}","{$YEALINK_PASSWORD}","{$YEALINK_ACCOUNT}"].last()}<>2
+
+Recommended severity:
+High
+
+Recommended dependency:
+Depend on the standard ICMP unavailable trigger to avoid false Unregistered alerts when the phone is offline.
